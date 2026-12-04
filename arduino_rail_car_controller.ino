@@ -11,6 +11,8 @@
   D8  = Relay A：外部 12V 燈號
   D9  = Relay B：馬達正轉 / 往右
   D10 = Relay C：馬達反轉 / 往左
+  D11 = Relay D：往右附加觸發（D8 + D9 導通時 ON）
+  D12 = Relay E：往左附加觸發（D8 + D10 導通時 ON）
 
   Relay Module：ACTIVE HIGH
   ---------------------------------------------
@@ -53,6 +55,8 @@ const byte PIN_EMERGENCY = 5;   // Input D
 const byte PIN_RELAY_A   = 8;   // 12V 燈號
 const byte PIN_RELAY_B   = 9;   // 馬達往右
 const byte PIN_RELAY_C   = 10;  // 馬達往左
+const byte PIN_RELAY_D   = 11;  // 往右附加觸發（D8 + D9）
+const byte PIN_RELAY_E   = 12;  // 往左附加觸發（D8 + D10）
 
 // Active HIGH relay
 const byte RELAY_ON  = HIGH;
@@ -143,6 +147,8 @@ void setup()
   pinMode(PIN_RELAY_A, OUTPUT);
   pinMode(PIN_RELAY_B, OUTPUT);
   pinMode(PIN_RELAY_C, OUTPUT);
+  pinMode(PIN_RELAY_D, OUTPUT);
+  pinMode(PIN_RELAY_E, OUTPUT);
 
   // 開機第一件事：所有輸出關閉
   allRelaysOff();
@@ -416,12 +422,15 @@ void startFromCurrentPosition()
 // Relay A ON：點亮外部 12V 燈
 // Relay B ON：馬達正轉
 // Relay C OFF
+// Relay D ON：D8 + D9 導通時的附加觸發
+// Relay E OFF
 // ================================================================
 
 void moveRight()
 {
-  // 先確保反轉 relay 關閉
+  // 先確保反轉 relay 及往左附加觸發關閉
   digitalWrite(PIN_RELAY_C, RELAY_OFF);
+  digitalWrite(PIN_RELAY_E, RELAY_OFF);
 
   // 等待正反轉之間的斷開時間
   delay(DIRECTION_DEAD_TIME);
@@ -432,9 +441,12 @@ void moveRight()
   // 正轉
   digitalWrite(PIN_RELAY_B, RELAY_ON);
 
+  // 往右附加觸發
+  digitalWrite(PIN_RELAY_D, RELAY_ON);
+
   travelStartTime = millis();
 
-  Serial.println("MOTOR RIGHT + 12V LAMP ON");
+  Serial.println("MOTOR RIGHT + 12V LAMP ON + D11 ON");
 }
 
 // ================================================================
@@ -442,12 +454,15 @@ void moveRight()
 // Relay A ON：點亮外部 12V 燈
 // Relay B OFF
 // Relay C ON：馬達反轉
+// Relay D OFF
+// Relay E ON：D8 + D10 導通時的附加觸發
 // ================================================================
 
 void moveLeft()
 {
-  // 先確保正轉 relay 關閉
+  // 先確保正轉 relay 及往右附加觸發關閉
   digitalWrite(PIN_RELAY_B, RELAY_OFF);
+  digitalWrite(PIN_RELAY_D, RELAY_OFF);
 
   delay(DIRECTION_DEAD_TIME);
 
@@ -457,9 +472,12 @@ void moveLeft()
   // 反轉
   digitalWrite(PIN_RELAY_C, RELAY_ON);
 
+  // 往左附加觸發
+  digitalWrite(PIN_RELAY_E, RELAY_ON);
+
   travelStartTime = millis();
 
-  Serial.println("MOTOR LEFT + 12V LAMP ON");
+  Serial.println("MOTOR LEFT + 12V LAMP ON + D12 ON");
 }
 
 // ================================================================
@@ -471,6 +489,8 @@ void allRelaysOff()
   digitalWrite(PIN_RELAY_A, RELAY_OFF);
   digitalWrite(PIN_RELAY_B, RELAY_OFF);
   digitalWrite(PIN_RELAY_C, RELAY_OFF);
+  digitalWrite(PIN_RELAY_D, RELAY_OFF);
+  digitalWrite(PIN_RELAY_E, RELAY_OFF);
 }
 
 // ================================================================
