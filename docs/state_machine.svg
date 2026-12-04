@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="810" viewBox="0 0 1420 810" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1420" height="810" fill="#ffffff"/>
+
+  <!-- 標題 -->
+  <text x="710" y="36" font-size="26" font-weight="bold" text-anchor="middle" fill="#0f172a">滑軌車控制器 — 狀態機流程圖</text>
+
+  <!-- ========== 運轉循環群組 ========== -->
+  <rect x="380" y="110" width="700" height="440" rx="20" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="400" y="138" font-size="15" font-weight="bold" fill="#475569">運轉循環（移動中 / 休息中）</text>
+  <text x="730" y="340" font-size="22" font-weight="bold" text-anchor="middle" fill="#cbd5e1">↻ 自動往返</text>
+
+  <!-- ========== 循環內轉移 ========== -->
+  <g stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <line x1="620" y1="205" x2="836" y2="205"/>
+    <line x1="940" y1="250" x2="940" y2="406"/>
+    <line x1="840" y1="455" x2="624" y2="455"/>
+    <line x1="520" y1="410" x2="520" y2="254"/>
+  </g>
+  <g font-size="15" fill="#0f172a">
+    <text x="730" y="193" text-anchor="middle">撞右限位（D3）</text>
+    <text x="955" y="335">休息滿 10 分</text>
+    <text x="730" y="480" text-anchor="middle">撞左限位（D4）</text>
+    <text x="505" y="335" text-anchor="end">休息滿 10 分</text>
+  </g>
+
+  <!-- ========== 狀態方塊 ========== -->
+  <!-- IDLE -->
+  <rect x="40" y="285" width="180" height="90" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+  <text x="130" y="314" font-size="17" font-weight="bold" text-anchor="middle" fill="#0f172a">IDLE</text>
+  <text x="130" y="336" font-size="14" text-anchor="middle" fill="#334155">待機</text>
+  <text x="130" y="358" font-size="13" text-anchor="middle" fill="#64748b">輸出全部 OFF</text>
+
+  <!-- MOVING_RIGHT -->
+  <rect x="420" y="160" width="200" height="90" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="520" y="189" font-size="17" font-weight="bold" text-anchor="middle" fill="#1e3a8a">MOVING_RIGHT</text>
+  <text x="520" y="211" font-size="14" text-anchor="middle" fill="#334155">往右移動</text>
+  <text x="520" y="233" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">ON：D8・D9・D11</text>
+
+  <!-- REST_RIGHT -->
+  <rect x="840" y="160" width="200" height="90" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="940" y="189" font-size="17" font-weight="bold" text-anchor="middle" fill="#78350f">REST_RIGHT</text>
+  <text x="940" y="211" font-size="14" text-anchor="middle" fill="#334155">右端休息 10 分</text>
+  <text x="940" y="233" font-size="13" text-anchor="middle" fill="#64748b">輸出全部 OFF</text>
+
+  <!-- MOVING_LEFT -->
+  <rect x="840" y="410" width="200" height="90" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.5"/>
+  <text x="940" y="439" font-size="17" font-weight="bold" text-anchor="middle" fill="#581c87">MOVING_LEFT</text>
+  <text x="940" y="461" font-size="14" text-anchor="middle" fill="#334155">往左移動</text>
+  <text x="940" y="483" font-size="13" font-weight="bold" text-anchor="middle" fill="#9333ea">ON：D8・D10・D12</text>
+
+  <!-- REST_LEFT -->
+  <rect x="420" y="410" width="200" height="90" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="520" y="439" font-size="17" font-weight="bold" text-anchor="middle" fill="#78350f">REST_LEFT</text>
+  <text x="520" y="461" font-size="14" text-anchor="middle" fill="#334155">左端休息 10 分</text>
+  <text x="520" y="483" font-size="13" text-anchor="middle" fill="#64748b">輸出全部 OFF</text>
+
+  <!-- FAULT -->
+  <rect x="1180" y="270" width="200" height="120" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+  <text x="1280" y="298" font-size="17" font-weight="bold" text-anchor="middle" fill="#7c2d12">FAULT 故障</text>
+  <text x="1280" y="321" font-size="13" text-anchor="middle" fill="#334155">移動超時 &gt; 5 分</text>
+  <text x="1280" y="341" font-size="13" text-anchor="middle" fill="#334155">或左右限位同時 ON</text>
+  <text x="1280" y="368" font-size="13" text-anchor="middle" fill="#64748b">輸出全部 OFF</text>
+
+  <!-- EMERGENCY -->
+  <rect x="1180" y="590" width="200" height="100" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <text x="1280" y="625" font-size="17" font-weight="bold" text-anchor="middle" fill="#7f1d1d">EMERGENCY</text>
+  <text x="1280" y="648" font-size="14" text-anchor="middle" fill="#334155">緊急停止（鎖定）</text>
+  <text x="1280" y="670" font-size="13" text-anchor="middle" fill="#64748b">輸出全部 OFF</text>
+
+  <!-- ========== 開機 ========== -->
+  <circle cx="80" cy="235" r="9" fill="#0f172a"/>
+  <line x1="80" y1="244" x2="80" y2="281" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="64" y="240" font-size="14" text-anchor="end" fill="#0f172a">開機</text>
+
+  <!-- ========== IDLE → 啟動 ========== -->
+  <path d="M220,305 C300,305 330,205 416,205" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="290" y="200" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">按 START</text>
+  <text x="290" y="219" font-size="13" text-anchor="middle" fill="#475569">預設往右</text>
+
+  <polyline points="170,375 170,600 940,600 940,504" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="555" y="590" font-size="15" text-anchor="middle" fill="#0f172a"><tspan font-weight="bold">按 START</tspan>（已在右端 → 直接往左）</text>
+
+  <!-- ========== 正常停止 ========== -->
+  <path d="M380,420 C300,420 300,355 224,355" stroke="#64748b" stroke-width="2.5" stroke-dasharray="7 5" fill="none" marker-end="url(#arrowGray)"/>
+  <text x="300" y="455" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f172a">再按 START</text>
+  <text x="300" y="474" font-size="13" text-anchor="middle" fill="#475569">正常停止</text>
+
+  <!-- ========== 故障 ========== -->
+  <line x1="1080" y1="330" x2="1176" y2="330" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+  <polyline points="1280,270 1280,75 170,75 170,281" stroke="#ea580c" stroke-width="2.5" fill="none" marker-end="url(#arrowOrange)"/>
+  <text x="725" y="66" font-size="15" text-anchor="middle" fill="#7c2d12"><tspan font-weight="bold">按 START 清除故障</tspan> → 回 IDLE（再按一次 START 才會啟動）</text>
+
+  <!-- ========== 緊急停止 ========== -->
+  <rect x="1190" y="470" width="180" height="44" rx="22" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="1280" y="498" font-size="14" font-weight="bold" text-anchor="middle" fill="#dc2626">⚠ 任何狀態按下緊急停止</text>
+  <line x1="1280" y1="514" x2="1280" y2="586" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowRed)"/>
+
+  <polyline points="1280,690 1280,740 110,740 110,379" stroke="#dc2626" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
+  <text x="700" y="730" font-size="15" text-anchor="middle" fill="#7f1d1d"><tspan font-weight="bold">緊急停止解除</tspan> → 回 IDLE（需重新按 START 才會啟動）</text>
+
+  <!-- ========== 註解 ========== -->
+  <text x="40" y="785" font-size="14" fill="#475569">開機判斷：緊急停止已按下 → EMERGENCY；左右限位同時 ON → FAULT；其他 → IDLE。　D8 = 12V 燈、D9 = 往右、D10 = 往左、D11 / D12 = 附加觸發。</text>
+</svg>

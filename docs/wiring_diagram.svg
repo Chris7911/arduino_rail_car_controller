@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="830" viewBox="0 0 1320 830" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <rect width="1320" height="830" fill="#ffffff"/>
+
+  <!-- 標題 -->
+  <text x="660" y="42" font-size="26" font-weight="bold" text-anchor="middle" fill="#0f172a">Arduino UNO 滑軌車控制器 — 接線圖</text>
+  <text x="660" y="70" font-size="15" text-anchor="middle" fill="#475569">輸入：INPUT_PULLUP（開關導通到 GND = ON）　｜　輸出：繼電器模組 Active HIGH（HIGH = 吸合）</text>
+
+  <!-- 區塊標題 -->
+  <text x="220" y="125" font-size="17" font-weight="bold" text-anchor="middle" fill="#334155">輸入裝置</text>
+  <text x="1190" y="125" font-size="17" font-weight="bold" text-anchor="middle" fill="#334155">負載（經 COM / NO）</text>
+
+  <!-- ========== 輸入 GND 匯流排 ========== -->
+  <polyline points="60,180 60,600 500,600" fill="none" stroke="#111827" stroke-width="3"/>
+  <g stroke="#111827" stroke-width="3">
+    <line x1="60" y1="180" x2="110" y2="180"/>
+    <line x1="60" y1="260" x2="110" y2="260"/>
+    <line x1="60" y1="340" x2="110" y2="340"/>
+    <line x1="60" y1="420" x2="110" y2="420"/>
+  </g>
+  <g fill="#111827">
+    <circle cx="60" cy="260" r="5"/>
+    <circle cx="60" cy="340" r="5"/>
+    <circle cx="60" cy="420" r="5"/>
+    <circle cx="60" cy="600" r="5"/>
+  </g>
+  <text x="70" y="590" font-size="14" fill="#111827">GND 共用線</text>
+
+  <!-- ========== 輸入訊號線 ========== -->
+  <line x1="330" y1="180" x2="500" y2="180" stroke="#2563eb" stroke-width="4"/>
+  <line x1="330" y1="260" x2="500" y2="260" stroke="#16a34a" stroke-width="4"/>
+  <line x1="330" y1="340" x2="500" y2="340" stroke="#9333ea" stroke-width="4"/>
+  <line x1="330" y1="420" x2="500" y2="420" stroke="#dc2626" stroke-width="4"/>
+
+  <!-- ========== 輸入裝置 ========== -->
+  <g font-size="15">
+    <rect x="110" y="150" width="220" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="220" y="175" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Input A｜啟動 / 停止</text>
+    <text x="220" y="197" text-anchor="middle" font-size="13" fill="#334155">常開按鈕（NO）</text>
+
+    <rect x="110" y="230" width="220" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="220" y="255" text-anchor="middle" font-weight="bold" fill="#14532d">Input B｜右側極限開關</text>
+    <text x="220" y="277" text-anchor="middle" font-size="13" fill="#334155">撞到 = 導通</text>
+
+    <rect x="110" y="310" width="220" height="60" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+    <text x="220" y="335" text-anchor="middle" font-weight="bold" fill="#581c87">Input C｜左側極限開關</text>
+    <text x="220" y="357" text-anchor="middle" font-size="13" fill="#334155">撞到 = 導通</text>
+
+    <rect x="110" y="390" width="220" height="60" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="220" y="415" text-anchor="middle" font-weight="bold" fill="#7f1d1d">Input D｜緊急停止</text>
+    <text x="220" y="437" text-anchor="middle" font-size="13" fill="#334155">按下 = 導通（鎖定）</text>
+  </g>
+
+  <!-- ========== Arduino UNO ========== -->
+  <rect x="500" y="110" width="260" height="540" rx="16" fill="#0e7490" stroke="#155e75" stroke-width="3"/>
+  <text x="630" y="500" font-size="24" font-weight="bold" text-anchor="middle" fill="#ffffff">Arduino UNO</text>
+  <text x="630" y="526" font-size="13" text-anchor="middle" fill="#cffafe">供電：USB 或 DC 7–12V</text>
+
+  <g font-size="16" font-weight="bold" fill="#ffffff">
+    <text x="516" y="186">D2</text>
+    <text x="516" y="266">D3</text>
+    <text x="516" y="346">D4</text>
+    <text x="516" y="426">D5</text>
+    <text x="516" y="606">GND</text>
+
+    <text x="744" y="186" text-anchor="end">D8</text>
+    <text x="744" y="246" text-anchor="end">D9</text>
+    <text x="744" y="306" text-anchor="end">D10</text>
+    <text x="744" y="366" text-anchor="end">D11</text>
+    <text x="744" y="426" text-anchor="end">D12</text>
+    <text x="744" y="546" text-anchor="end">5V</text>
+    <text x="744" y="606" text-anchor="end">GND</text>
+  </g>
+  <g fill="#fde68a" stroke="#ffffff" stroke-width="1.5">
+    <circle cx="500" cy="180" r="6"/><circle cx="500" cy="260" r="6"/><circle cx="500" cy="340" r="6"/>
+    <circle cx="500" cy="420" r="6"/><circle cx="500" cy="600" r="6"/>
+    <circle cx="760" cy="180" r="6"/><circle cx="760" cy="240" r="6"/><circle cx="760" cy="300" r="6"/>
+    <circle cx="760" cy="360" r="6"/><circle cx="760" cy="420" r="6"/><circle cx="760" cy="540" r="6"/>
+    <circle cx="760" cy="600" r="6"/>
+  </g>
+
+  <!-- ========== Arduino → 繼電器 ========== -->
+  <line x1="766" y1="180" x2="850" y2="180" stroke="#f59e0b" stroke-width="4"/>
+  <line x1="766" y1="240" x2="850" y2="240" stroke="#2563eb" stroke-width="4"/>
+  <line x1="766" y1="300" x2="850" y2="300" stroke="#9333ea" stroke-width="4"/>
+  <line x1="766" y1="360" x2="850" y2="360" stroke="#0891b2" stroke-width="4"/>
+  <line x1="766" y1="420" x2="850" y2="420" stroke="#db2777" stroke-width="4"/>
+  <line x1="766" y1="540" x2="850" y2="540" stroke="#dc2626" stroke-width="4"/>
+  <line x1="766" y1="600" x2="850" y2="600" stroke="#111827" stroke-width="4"/>
+
+  <!-- ========== 繼電器模組 ========== -->
+  <text x="945" y="125" font-size="17" font-weight="bold" text-anchor="middle" fill="#334155">繼電器模組（5 路）</text>
+  <rect x="850" y="145" width="190" height="490" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+  <g font-size="15" fill="#1e1b4b">
+    <text x="864" y="186" font-weight="bold">IN1</text>
+    <text x="864" y="246" font-weight="bold">IN2</text>
+    <text x="864" y="306" font-weight="bold">IN3</text>
+    <text x="864" y="366" font-weight="bold">IN4</text>
+    <text x="864" y="426" font-weight="bold">IN5</text>
+    <text x="864" y="546" font-weight="bold">VCC</text>
+    <text x="864" y="606" font-weight="bold">GND</text>
+
+    <text x="1026" y="186" text-anchor="end">Relay A</text>
+    <text x="1026" y="246" text-anchor="end">Relay B</text>
+    <text x="1026" y="306" text-anchor="end">Relay C</text>
+    <text x="1026" y="366" text-anchor="end">Relay D</text>
+    <text x="1026" y="426" text-anchor="end">Relay E</text>
+  </g>
+
+  <!-- ========== 繼電器 → 負載 ========== -->
+  <g stroke="#64748b" stroke-width="3">
+    <line x1="1040" y1="180" x2="1090" y2="180"/>
+    <line x1="1040" y1="240" x2="1090" y2="240"/>
+    <line x1="1040" y1="300" x2="1090" y2="300"/>
+    <line x1="1040" y1="360" x2="1090" y2="360"/>
+    <line x1="1040" y1="420" x2="1090" y2="420"/>
+  </g>
+
+  <g font-size="14">
+    <rect x="1090" y="157" width="200" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+    <text x="1190" y="177" text-anchor="middle" font-weight="bold" fill="#78350f">12V 燈號</text>
+    <text x="1190" y="195" text-anchor="middle" font-size="12" fill="#334155">移動時亮</text>
+
+    <rect x="1090" y="217" width="200" height="46" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="1190" y="237" text-anchor="middle" font-weight="bold" fill="#1e3a8a">馬達正轉（往右）</text>
+    <text x="1190" y="255" text-anchor="middle" font-size="12" fill="#334155">往右時 ON</text>
+
+    <rect x="1090" y="277" width="200" height="46" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+    <text x="1190" y="297" text-anchor="middle" font-weight="bold" fill="#581c87">馬達反轉（往左）</text>
+    <text x="1190" y="315" text-anchor="middle" font-size="12" fill="#334155">往左時 ON</text>
+
+    <rect x="1090" y="337" width="200" height="46" rx="8" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+    <text x="1190" y="357" text-anchor="middle" font-weight="bold" fill="#164e63">附加觸發 D</text>
+    <text x="1190" y="375" text-anchor="middle" font-size="12" fill="#334155">往右時 ON（D8 + D9）</text>
+
+    <rect x="1090" y="397" width="200" height="46" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+    <text x="1190" y="417" text-anchor="middle" font-weight="bold" fill="#831843">附加觸發 E</text>
+    <text x="1190" y="435" text-anchor="middle" font-size="12" fill="#334155">往左時 ON（D8 + D10）</text>
+  </g>
+
+  <!-- 負載接法說明 -->
+  <rect x="1090" y="480" width="200" height="140" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <g font-size="13" fill="#334155">
+    <text x="1104" y="504" font-weight="bold" fill="#0f172a">每路負載接法</text>
+    <text x="1104" y="530">電源 + → COM</text>
+    <text x="1104" y="552">NO → 負載 → 電源 −</text>
+    <text x="1104" y="580" fill="#64748b">NO = 常開接點</text>
+    <text x="1104" y="602" fill="#64748b">Relay 吸合時導通</text>
+  </g>
+
+  <!-- ========== 注意事項 ========== -->
+  <rect x="40" y="680" width="1250" height="125" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <g font-size="15" fill="#334155">
+    <text x="62" y="708" font-weight="bold" fill="#92400e">注意事項</text>
+    <text x="62" y="735">① 每個開關一端接 Arduino 腳位、另一端接 GND，程式使用內建上拉電阻，不需外接電阻。</text>
+    <text x="62" y="761">② 繼電器模組 VCC / GND 接 Arduino 5V / GND；若同時吸合的繼電器多，建議改用獨立 5V 電源並與 Arduino 共地。</text>
+    <text x="62" y="787">③ 緊急停止建議另以硬體安全回路直接切斷馬達電源；馬達正反轉（Relay B / C）建議加硬體互鎖。</text>
+  </g>
+</svg>
